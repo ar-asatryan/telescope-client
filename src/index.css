@@ -1,0 +1,451 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   inoRain Brand Theme - CSS Variables
+   ============================================ */
+
+@layer base {
+  /* inoRain Brand Colors (constant) */
+  :root {
+    --inorain-cyan: #00c3ff;
+    --inorain-blue: #4f8fff;
+    --inorain-purple: #8b5cf6;
+    --inorain-pink: #ec4899;
+    
+    --radius: 0.75rem;
+  }
+
+  /* Dark Theme (Default) */
+  :root,
+  .dark {
+    /* shadcn/ui compatible HSL values */
+    --background: 220 20% 4%;
+    --foreground: 210 20% 92%;
+    
+    --card: 220 18% 6%;
+    --card-foreground: 210 20% 92%;
+    
+    --popover: 220 18% 6%;
+    --popover-foreground: 210 20% 92%;
+    
+    --primary: 193 100% 50%;
+    --primary-foreground: 220 20% 4%;
+    
+    --secondary: 220 17% 12%;
+    --secondary-foreground: 210 20% 92%;
+    
+    --muted: 220 15% 15%;
+    --muted-foreground: 215 15% 55%;
+    
+    --accent: 193 100% 50%;
+    --accent-foreground: 220 20% 4%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 20% 92%;
+    
+    --border: 220 15% 15%;
+    --input: 220 15% 15%;
+    --ring: 193 100% 50%;
+    
+    --sidebar-background: 220 18% 5%;
+    --sidebar-foreground: 210 20% 92%;
+    --sidebar-primary: 193 100% 50%;
+    --sidebar-primary-foreground: 220 20% 4%;
+    --sidebar-accent: 220 17% 12%;
+    --sidebar-accent-foreground: 210 20% 92%;
+    --sidebar-border: 220 15% 15%;
+    --sidebar-ring: 193 100% 50%;
+    
+    /* Custom theme colors */
+    --color-bg-primary: #0a0e14;
+    --color-bg-secondary: #0f1419;
+    --color-bg-tertiary: #151c24;
+    --color-bg-card: #121820;
+    --color-bg-hover: #1e2a36;
+    
+    --color-border: #1e2a36;
+    --color-border-light: #2a3a4a;
+    
+    --color-text-primary: #f0f6fc;
+    --color-text-secondary: #8b9eb3;
+    --color-text-muted: #5c6f82;
+    
+    --color-accent: var(--inorain-cyan);
+    --color-accent-hover: #33cfff;
+  }
+
+  /* Light Theme */
+  .light {
+    --background: 0 0% 100%;
+    --foreground: 220 15% 10%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 10%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 10%;
+    
+    --primary: 193 100% 35%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 15% 10%;
+    
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 10% 40%;
+    
+    --accent: 193 100% 35%;
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 220 14% 90%;
+    --input: 220 14% 90%;
+    --ring: 193 100% 35%;
+    
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 220 15% 10%;
+    --sidebar-primary: 193 100% 35%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 96%;
+    --sidebar-accent-foreground: 220 15% 10%;
+    --sidebar-border: 220 14% 90%;
+    --sidebar-ring: 193 100% 35%;
+    
+    /* Custom theme colors */
+    --color-bg-primary: #f8fafc;
+    --color-bg-secondary: #ffffff;
+    --color-bg-tertiary: #f1f5f9;
+    --color-bg-card: #ffffff;
+    --color-bg-hover: #e2e8f0;
+    
+    --color-border: #e2e8f0;
+    --color-border-light: #cbd5e1;
+    
+    --color-text-primary: #0f172a;
+    --color-text-secondary: #475569;
+    --color-text-muted: #94a3b8;
+    
+    --color-accent: #0891b2;
+    --color-accent-hover: #06b6d4;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+  
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* ============================================
+   Custom Scrollbar
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--inorain-cyan), var(--inorain-purple));
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #33cfff, var(--inorain-blue));
+}
+
+/* Selection */
+::selection {
+  background: rgba(0, 195, 255, 0.3);
+  color: inherit;
+}
+
+/* Focus outline */
+*:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+/* ============================================
+   Component Classes
+   ============================================ */
+
+@layer components {
+  /* Glass morphism */
+  .glass {
+    @apply bg-card/80 backdrop-blur-xl border;
+    border-color: hsl(var(--border));
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, var(--inorain-cyan) 0%, var(--inorain-blue) 40%, var(--inorain-purple) 70%, var(--inorain-pink) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text-cyan {
+    background: linear-gradient(135deg, var(--inorain-cyan) 0%, var(--inorain-blue) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Primary button */
+  .btn-primary {
+    @apply px-5 py-2.5 font-semibold rounded-lg transition-all duration-300 flex items-center gap-2;
+    background: linear-gradient(135deg, var(--inorain-cyan) 0%, var(--inorain-blue) 100%);
+    color: hsl(var(--primary-foreground));
+    box-shadow: 0 4px 15px rgba(0, 195, 255, 0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(0, 195, 255, 0.4);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  /* Secondary button */
+  .btn-secondary {
+    @apply px-5 py-2.5 font-medium rounded-lg border transition-all duration-300 flex items-center gap-2;
+    @apply bg-secondary/50 text-foreground;
+    border-color: hsl(var(--border));
+  }
+
+  .btn-secondary:hover {
+    @apply bg-secondary;
+    border-color: hsl(var(--primary) / 0.5);
+  }
+
+  /* Card */
+  .card {
+    @apply rounded-xl p-6 backdrop-blur-sm transition-all duration-300;
+    @apply bg-card border shadow-sm;
+    border-color: hsl(var(--border));
+  }
+
+  .card:hover {
+    @apply shadow-md;
+    border-color: hsl(var(--primary) / 0.3);
+  }
+
+  /* Card with glow effect */
+  .card-glow {
+    @apply rounded-xl p-6 backdrop-blur-sm relative overflow-hidden;
+    @apply bg-card border;
+    border-color: hsl(var(--border));
+  }
+
+  .card-glow::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--inorain-cyan), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .card-glow:hover::before {
+    opacity: 1;
+  }
+
+  /* Input */
+  .input {
+    @apply w-full px-4 py-3 rounded-lg transition-all duration-200;
+    @apply bg-background border text-foreground;
+    border-color: hsl(var(--input));
+  }
+
+  .input::placeholder {
+    @apply text-muted-foreground;
+  }
+
+  .input:focus {
+    border-color: hsl(var(--primary));
+    box-shadow: 0 0 0 1px hsl(var(--primary));
+  }
+
+  .label {
+    @apply block text-sm font-medium mb-2 text-muted-foreground;
+  }
+
+  /* Status badges */
+  .badge {
+    @apply px-3 py-1 text-xs font-semibold rounded-full;
+  }
+
+  .badge-success {
+    @apply badge;
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+  }
+
+  .badge-warning {
+    @apply badge;
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+  }
+
+  .badge-danger {
+    @apply badge;
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+  }
+
+  .badge-info {
+    @apply badge;
+    background: rgba(0, 195, 255, 0.15);
+    color: var(--inorain-cyan);
+    border: 1px solid rgba(0, 195, 255, 0.3);
+  }
+
+  /* Toggle switch */
+  .toggle {
+    @apply relative w-12 h-7 rounded-full transition-colors duration-300 cursor-pointer;
+  }
+
+  .toggle-off {
+    @apply bg-muted;
+  }
+
+  .toggle-on {
+    background: var(--inorain-cyan);
+  }
+
+  .toggle-knob {
+    @apply absolute top-1 w-5 h-5 bg-white rounded-full transition-transform duration-300 shadow-md;
+  }
+
+  .toggle-knob-off {
+    left: 4px;
+  }
+
+  .toggle-knob-on {
+    left: calc(100% - 24px);
+  }
+}
+
+/* ============================================
+   Background Effects
+   ============================================ */
+
+/* Mesh background gradient */
+.mesh-bg {
+  background-image: 
+    radial-gradient(at 40% 20%, rgba(0, 195, 255, 0.08) 0px, transparent 50%),
+    radial-gradient(at 80% 0%, rgba(139, 92, 246, 0.06) 0px, transparent 50%),
+    radial-gradient(at 0% 50%, rgba(0, 195, 255, 0.05) 0px, transparent 50%),
+    radial-gradient(at 80% 50%, rgba(139, 92, 246, 0.04) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, rgba(0, 195, 255, 0.06) 0px, transparent 50%);
+}
+
+/* Light mode mesh adjustment */
+.light .mesh-bg {
+  background-image: 
+    radial-gradient(at 40% 20%, rgba(0, 195, 255, 0.15) 0px, transparent 50%),
+    radial-gradient(at 80% 0%, rgba(139, 92, 246, 0.1) 0px, transparent 50%),
+    radial-gradient(at 0% 50%, rgba(0, 195, 255, 0.08) 0px, transparent 50%);
+}
+
+/* ============================================
+   Animations
+   ============================================ */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(0, 195, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(0, 195, 255, 0.5);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.animate-slide-in {
+  animation: slideInRight 0.4s ease-out forwards;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+/* Stagger children animations */
+.stagger-children > * {
+  opacity: 0;
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.stagger-children > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.1s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.2s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.25s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.3s; }
+.stagger-children > *:nth-child(7) { animation-delay: 0.35s; }
+.stagger-children > *:nth-child(8) { animation-delay: 0.4s; }
+
+/* Shimmer effect for loading states */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
